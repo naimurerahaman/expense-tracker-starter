@@ -26,33 +26,49 @@ function AddTransaction({ categories, onAdd }) {
   };
 
   return (
-    <div className="add-transaction">
-      <h2>Add Transaction</h2>
-      <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit}>
+      <div className="field">
+        <label htmlFor="t-desc">Description</label>
         <input
+          id="t-desc"
           type="text"
-          placeholder="Description"
+          placeholder="e.g. dinner at the brasserie"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         />
+      </div>
+
+      <div className="field field-amount">
+        <label htmlFor="t-amt">Amount</label>
         <input
+          id="t-amt"
           type="number"
-          placeholder="Amount"
+          step="0.01"
+          placeholder="0.00"
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
         />
-        <select value={type} onChange={(e) => setType(e.target.value)}>
+      </div>
+
+      <div className="field">
+        <label htmlFor="t-type">Type</label>
+        <select id="t-type" value={type} onChange={(e) => setType(e.target.value)}>
           <option value="income">Income</option>
           <option value="expense">Expense</option>
         </select>
-        <select value={category} onChange={(e) => setCategory(e.target.value)}>
+      </div>
+
+      <div className="field">
+        <label htmlFor="t-cat">Category</label>
+        <select id="t-cat" value={category} onChange={(e) => setCategory(e.target.value)}>
           {categories.map(cat => (
             <option key={cat} value={cat}>{cat}</option>
           ))}
         </select>
-        <button type="submit">Add</button>
-      </form>
-    </div>
+      </div>
+
+      <button className="btn-primary" type="submit">Inscribe</button>
+    </form>
   );
 }
 

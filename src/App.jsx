@@ -37,10 +37,28 @@ function App() {
     setTransactions(transactions.filter(t => t.id !== id));
   };
 
+  const today = new Date().toLocaleDateString('en-US', {
+    weekday: 'long', month: 'long', day: 'numeric', year: 'numeric',
+  });
+
   return (
     <div className="app">
-      <h1>Finance Tracker</h1>
-      <p className="subtitle">Track your income and expenses</p>
+      <header className="masthead">
+        <div>
+          <div className="masthead-wordmark">
+            <span>The Ledger</span>
+            <span>·</span>
+            <span>Vol. MMXXVI</span>
+          </div>
+          <h1 className="masthead-title">
+            A private <em>almanac</em><br />of income &amp; expense.
+          </h1>
+        </div>
+        <div className="masthead-meta">
+          <strong>Folio I</strong>
+          {today}
+        </div>
+      </header>
 
       <Summary
         totalIncome={totalIncome}
@@ -48,15 +66,38 @@ function App() {
         balance={balance}
       />
 
-      <SpendingChart transactions={transactions} />
+      <div className="section-label reveal reveal-2">
+        <span className="ord">i.</span>
+        <span>Allocation by Category</span>
+      </div>
+      <div className="card spending-chart reveal reveal-2">
+        <SpendingChart transactions={transactions} />
+      </div>
 
-      <AddTransaction categories={categories} onAdd={addTransaction} />
+      <div className="section-label reveal reveal-3">
+        <span className="ord">ii.</span>
+        <span>Record an Entry</span>
+      </div>
+      <div className="card add-transaction reveal reveal-3">
+        <AddTransaction categories={categories} onAdd={addTransaction} />
+      </div>
 
-      <Transactions
-        transactions={transactions}
-        categories={categories}
-        onDelete={deleteTransaction}
-      />
+      <div className="section-label reveal reveal-4">
+        <span className="ord">iii.</span>
+        <span>The Ledger</span>
+      </div>
+      <div className="reveal reveal-4">
+        <Transactions
+          transactions={transactions}
+          categories={categories}
+          onDelete={deleteTransaction}
+        />
+      </div>
+
+      <footer className="colophon">
+        <span>Set in <em>Fraunces</em> &amp; DM Sans</span>
+        <span>{transactions.length} entries · No. {String(transactions.length).padStart(4, '0')}</span>
+      </footer>
     </div>
   );
 }

@@ -1,167 +1,575 @@
+/* ─────────────────────────────────────────────
+   LEDGER — A private finance almanac
+   Editorial private-ledger aesthetic
+   ───────────────────────────────────────────── */
+
 .app {
-  max-width: 800px;
+  position: relative;
+  z-index: 2;
+  max-width: 1040px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 56px 48px 96px;
+  animation: page-rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-h1 {
-  margin-bottom: 4px;
+@keyframes page-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-.subtitle {
-  margin-bottom: 20px;
-  color: #666;
+@media (max-width: 720px) {
+  .app { padding: 32px 22px 64px; }
 }
 
-.summary {
+/* ───── Masthead ───── */
+
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule-strong);
+  animation: fade-up 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 80ms both;
+}
+
+.masthead-wordmark {
   display: flex;
-  gap: 12px;
-  margin-bottom: 24px;
+  align-items: baseline;
+  gap: 14px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--paper-faint);
 }
 
-.summary-card {
+.masthead-wordmark::before,
+.masthead-wordmark::after {
+  content: '';
+  height: 1px;
+  flex: 0 0 28px;
+  background: var(--paper-ghost);
+}
+.masthead-wordmark::after { display: none; }
+
+.masthead-title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 350;
+  font-size: clamp(56px, 9vw, 116px);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  margin-top: 6px;
+  color: var(--paper);
+}
+
+.masthead-title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.masthead-meta {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--paper-faint);
+  line-height: 1.7;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.masthead-meta strong {
+  display: block;
+  color: var(--paper-dim);
+  font-weight: 400;
+}
+
+/* ───── Section labels (small caps editorial) ───── */
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 56px 0 22px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--paper-faint);
+}
+
+.section-label::after {
+  content: '';
   flex: 1;
-  border: 1px solid #ddd;
-  padding: 14px;
-  background: #fff;
+  height: 1px;
+  background: var(--rule);
 }
 
-.summary-card h3 {
+.section-label .ord {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
   font-size: 13px;
-  color: #888;
+  letter-spacing: 0;
+  color: var(--gold);
+  text-transform: none;
+}
+
+/* ───── Hero balance ───── */
+
+.balance-hero {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 56px;
+  align-items: end;
+  animation: fade-up 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 200ms both;
+}
+
+@media (max-width: 720px) {
+  .balance-hero { grid-template-columns: 1fr; gap: 28px; }
+}
+
+.balance-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--paper-faint);
+  margin-bottom: 18px;
+}
+
+.balance-figure {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 350;
+  font-size: clamp(72px, 14vw, 168px);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  color: var(--paper);
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.balance-figure .currency {
+  font-size: 0.45em;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold);
+  align-self: flex-start;
+  margin-top: 0.18em;
+  letter-spacing: 0;
+}
+
+.balance-figure .cents {
+  font-size: 0.42em;
+  color: var(--paper-faint);
+  font-weight: 300;
+  margin-left: 0.1em;
+  letter-spacing: -0.02em;
+}
+
+.balance-figure.is-negative .currency { color: var(--negative); }
+
+.balance-flows {
+  display: grid;
+  gap: 18px;
+  padding-left: 28px;
+  border-left: 1px solid var(--rule);
+}
+
+.flow-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 14px;
+  padding: 6px 0;
+}
+
+.flow-row .glyph {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1;
+  width: 14px;
+}
+
+.flow-row.in .glyph  { color: var(--positive); }
+.flow-row.out .glyph { color: var(--negative); }
+
+.flow-row .label {
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--paper-faint);
+}
+
+.flow-row .amount {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--paper-dim);
+}
+
+/* ───── Card surface (used by chart + form) ───── */
+
+.card {
+  background:
+    linear-gradient(180deg, rgba(245, 239, 230, 0.018), transparent 60%),
+    var(--ink-800);
+  border: 1px solid var(--rule);
+  padding: 28px 30px;
+  position: relative;
+}
+
+.card::before {
+  /* hairline gold accent at top-left */
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 36px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* ───── Spending chart ───── */
+
+.spending-chart {
+  /* keeps the .card aesthetic */
+}
+
+.chart-empty {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 18px;
+  color: var(--paper-faint);
+  text-align: center;
+  padding: 56px 0;
+  letter-spacing: -0.01em;
+}
+
+.recharts-cartesian-axis-tick-value {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  fill: var(--paper-faint) !important;
+  text-transform: uppercase;
+}
+
+.recharts-cartesian-grid line {
+  stroke: var(--rule);
+}
+
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+
+.chart-tooltip {
+  background: var(--ink-900);
+  border: 1px solid var(--rule-strong);
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--paper);
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.chart-tooltip .name {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--paper-faint);
   margin-bottom: 4px;
 }
 
-.income-amount {
-  color: green;
-  font-size: 20px;
-  font-weight: bold;
+/* ───── New entry form ───── */
+
+.add-transaction form {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: stretch;
 }
 
-.expense-amount {
-  color: red;
-  font-size: 20px;
-  font-weight: bold;
+@media (max-width: 720px) {
+  .add-transaction form { grid-template-columns: 1fr 1fr; }
+  .add-transaction form button { grid-column: 1 / -1; }
 }
 
-.balance-amount {
-  font-size: 20px;
-  font-weight: bold;
-}
-
-.add-transaction {
-  border: 1px solid #ddd;
-  padding: 16px;
-  margin-bottom: 24px;
-  background: #fff;
-}
-
-.add-transaction h2 {
-  font-size: 16px;
-  margin-bottom: 12px;
-}
-
-form {
+.field {
+  position: relative;
   display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+  flex-direction: column;
 }
 
-form input,
-form select {
-  padding: 8px;
-  border: 1px solid #ccc;
-  font-size: 14px;
+.field label {
+  font-size: 9.5px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--paper-faint);
+  margin-bottom: 6px;
 }
 
-form input[type="text"] {
-  flex: 2;
-}
-
-form input[type="number"] {
-  flex: 1;
-}
-
-form select {
-  flex: 1;
-}
-
-form button {
-  padding: 8px 20px;
-  background: #333;
-  color: #fff;
+.field input,
+.field select,
+.filters select {
+  background: transparent;
   border: none;
+  border-bottom: 1px solid var(--rule-strong);
+  padding: 8px 0 10px;
+  font-size: 15px;
+  font-family: var(--font-sans);
+  color: var(--paper);
+  outline: none;
+  transition: border-color 200ms ease, color 200ms ease;
+  border-radius: 0;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.field input::placeholder {
+  color: var(--paper-faint);
+  font-style: italic;
+  font-family: var(--font-display);
+  font-weight: 300;
+}
+
+.field input:focus,
+.field select:focus,
+.filters select:focus {
+  border-bottom-color: var(--gold);
+}
+
+.field.field-amount input {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom select caret */
+.field select,
+.filters select {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%23d4a574' stroke-width='1' fill='none' stroke-linecap='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 2px center;
+  padding-right: 18px;
+  text-transform: capitalize;
   cursor: pointer;
-  font-size: 14px;
 }
 
-.transactions {
-  margin-bottom: 24px;
+.field select option,
+.filters select option {
+  background: var(--ink-800);
+  color: var(--paper);
 }
 
-.transactions h2 {
-  font-size: 16px;
-  margin-bottom: 12px;
+.btn-primary {
+  align-self: end;
+  padding: 12px 26px;
+  background: var(--paper);
+  color: var(--ink-900);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  border: 1px solid var(--paper);
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease, transform 200ms ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink-900);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* ───── Ledger (transactions) ───── */
+
+.transactions-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
 }
 
 .filters {
   display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 22px;
+  align-items: end;
 }
 
-.filters select {
-  padding: 6px;
-  border: 1px solid #ccc;
-  font-size: 13px;
+.filters .field {
+  min-width: 140px;
 }
 
-table {
+.ledger {
   width: 100%;
   border-collapse: collapse;
-}
-
-thead {
-  background: #f5f5f5;
-}
-
-th, td {
-  padding: 10px;
-  text-align: left;
-  border-bottom: 1px solid #ddd;
   font-size: 14px;
 }
 
-th {
-  font-size: 12px;
-  color: #888;
+.ledger thead th {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
+  color: var(--paper-faint);
+  text-align: left;
+  padding: 12px 14px;
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
 }
 
-.spending-chart {
-  border: 1px solid #ddd;
-  padding: 16px;
-  margin-bottom: 24px;
-  background: #fff;
+.ledger thead th.num { text-align: right; }
+.ledger thead th.actions { width: 1%; }
+
+.ledger tbody tr {
+  border-bottom: 1px solid var(--rule);
+  transition: background 180ms ease;
 }
 
-.spending-chart h2 {
-  font-size: 16px;
-  margin-bottom: 12px;
+.ledger tbody tr:hover {
+  background: rgba(245, 239, 230, 0.025);
 }
 
-.chart-empty {
-  color: #888;
-  font-size: 14px;
-  text-align: center;
-  padding: 40px 0;
+.ledger tbody tr:hover .row-delete {
+  opacity: 1;
+  transform: translateX(0);
 }
 
-.delete-btn {
-  padding: 4px 10px;
-  background: #eee;
-  border: 1px solid #ccc;
-  cursor: pointer;
+.ledger td {
+  padding: 16px 14px;
+  color: var(--paper);
+  vertical-align: middle;
+}
+
+.ledger td.col-date {
+  font-family: var(--font-mono);
   font-size: 12px;
-  color: #333;
+  letter-spacing: 0.04em;
+  color: var(--paper-faint);
+  white-space: nowrap;
 }
+
+.ledger td.col-desc {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 17px;
+  letter-spacing: -0.005em;
+}
+
+.ledger td.col-cat {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+}
+
+.ledger td.col-cat .cat-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  margin-right: 10px;
+  vertical-align: 1px;
+}
+
+.ledger td.col-amount {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+.col-amount.income  { color: var(--positive); }
+.col-amount.expense { color: var(--paper); }
+
+.row-delete {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 200ms ease, transform 200ms ease, color 200ms ease;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--paper-faint);
+  padding: 6px 10px;
+}
+
+.row-delete:hover {
+  color: var(--negative);
+}
+
+.ledger-empty {
+  padding: 56px 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 18px;
+  color: var(--paper-faint);
+  letter-spacing: -0.01em;
+}
+
+/* ───── Colophon ───── */
+
+.colophon {
+  margin-top: 80px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--paper-faint);
+}
+
+.colophon em {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gold);
+}
+
+/* ───── Staggered fade-up ───── */
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal { animation: fade-up 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.reveal-1 { animation-delay: 280ms; }
+.reveal-2 { animation-delay: 380ms; }
+.reveal-3 { animation-delay: 480ms; }
+.reveal-4 { animation-delay: 580ms; }

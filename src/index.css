@@ -1,11 +1,102 @@
+:root {
+  /* Palette — warm ink editorial */
+  --ink-900: #0d0c0a;
+  --ink-800: #14120f;
+  --ink-700: #1c1915;
+  --ink-600: #26211b;
+  --rule: rgba(245, 239, 230, 0.08);
+  --rule-strong: rgba(245, 239, 230, 0.18);
+
+  --paper: #f5efe6;
+  --paper-dim: rgba(245, 239, 230, 0.62);
+  --paper-faint: rgba(245, 239, 230, 0.38);
+  --paper-ghost: rgba(245, 239, 230, 0.16);
+
+  --gold: #d4a574;
+  --gold-deep: #b08550;
+  --gold-glow: rgba(212, 165, 116, 0.18);
+
+  --positive: #9cc49a;
+  --positive-deep: #6e9b6c;
+  --negative: #d97757;
+  --negative-deep: #b25636;
+
+  /* Typography */
+  --font-display: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html,
 body {
-  font-family: Arial, sans-serif;
-  background-color: #ffffff;
-  color: #333;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--ink-900);
+  color: var(--paper);
+  font-size: 15px;
+  line-height: 1.55;
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+
+  /* Atmospheric background: subtle radial warmth + grain */
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 165, 116, 0.08), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(217, 119, 87, 0.04), transparent 70%);
+  background-attachment: fixed;
+}
+
+/* Film-grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.95  0 0 0 0 0.93  0 0 0 0 0.9  0 0 0 0.4 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Reusable: tabular figures for any number readout */
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/* Selection */
+::selection {
+  background: var(--gold-glow);
+  color: var(--paper);
+}
+
+/* Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--paper-ghost) transparent;
 }
