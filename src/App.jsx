@@ -3,6 +3,7 @@ import './App.css'
 import Summary from './Summary.jsx'
 import AddTransaction from './AddTransaction.jsx'
 import Transactions from './Transactions.jsx'
+import SpendingChart from './SpendingChart.jsx'
 
 function App() {
   const [transactions, setTransactions] = useState([
@@ -46,6 +47,8 @@ function App() {
         totalExpenses={totalExpenses}
         balance={balance}
       />
+
+      <SpendingChart transactions={transactions} />
 
       <AddTransaction categories={categories} onAdd={addTransaction} />
 
