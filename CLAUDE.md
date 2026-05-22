@@ -18,9 +18,20 @@ This is the starter project for Mosh's Claude Code course. The README states the
 
 - Stack: React 19 + Vite 7, plain JSX (no TypeScript), no router, no state library, no backend.
 - Entry: `index.html` → `src/main.jsx` (mounts `<App />` in `StrictMode`) → `src/App.jsx`.
-- Everything — seed data, form state, filter state, totals, render — lives in the single `App` component in `src/App.jsx`. There are no other components, hooks, contexts, or utility modules. New features start here; splitting into components is fair game.
-- Transactions are in-memory only (initial array in `useState`); there is no persistence layer, API, or storage. Refreshing the page resets the list.
-- `transaction.amount` is stored as a **string** (both the seed data and the `useState`-bound `<input type="number">` value). The income/expense reducers do `sum + t.amount`, which means totals concatenate strings rather than add numbers — this is the known intentional bug. Coerce with `Number(...)` (or fix at the input boundary) when working on the totals.
+- Transactions are in-memory only (initial array in `useState` in `App`); there is no persistence layer, API, or storage. Refreshing the page resets the list.
+
+### Component layout
+
+`App` is the only stateful owner of the transactions list and the source of truth for derived totals. Each child component owns its own local UI state — don't lift form or filter state back into `App` unless something else needs it.
+
+- `src/App.jsx` — holds `transactions` + the `categories` constant, computes `totalIncome` / `totalExpenses` / `balance` (with `Number(t.amount)` coercion — see note below), and renders the three children. Exposes a single `addTransaction(t)` callback to children rather than handing out `setTransactions`.
+- `src/Summary.jsx` — pure presentational. Props: `totalIncome`, `totalExpenses`, `balance`.
+- `src/AddTransaction.jsx` — owns form state (`description`, `amount`, `type`, `category`). Mints `id`/`date` for the new row and calls `onAdd(transaction)`. Props: `categories`, `onAdd`.
+- `src/Transactions.jsx` — owns filter state (`filterType`, `filterCategory`) and renders the filter dropdowns + table. Props: `transactions`, `categories`.
+
+### `amount` is a string
+
+`transaction.amount` is stored as a **string** (both the seed data and the `<input type="number">`-bound value in `AddTransaction`). The reducers in `App.jsx` now coerce with `Number(t.amount)` before summing — without that, `sum + t.amount` concatenates strings (the original intentional bug). If you add new code that does arithmetic on `amount`, coerce at the read site, or normalize to `Number` at the write boundary in `AddTransaction.handleSubmit`.
 
 ## Lint config
 
