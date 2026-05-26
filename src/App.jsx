@@ -10,7 +10,7 @@ function App() {
     { id: 1, description: "Salary", amount: "5000", type: "income", category: "salary", date: "2025-01-01" },
     { id: 2, description: "Rent", amount: "1200", type: "expense", category: "housing", date: "2025-01-02" },
     { id: 3, description: "Groceries", amount: "150", type: "expense", category: "food", date: "2025-01-03" },
-    { id: 4, description: "Freelance Work", amount: "800", type: "expense", category: "salary", date: "2025-01-05" },
+    { id: 4, description: "Freelance Work", amount: "800", type: "income", category: "salary", date: "2025-01-05" },
     { id: 5, description: "Electric Bill", amount: "95", type: "expense", category: "utilities", date: "2025-01-06" },
     { id: 6, description: "Dinner Out", amount: "65", type: "expense", category: "food", date: "2025-01-07" },
     { id: 7, description: "Gas", amount: "45", type: "expense", category: "transport", date: "2025-01-08" },
@@ -30,34 +30,24 @@ function App() {
   const balance = totalIncome - totalExpenses;
 
   const addTransaction = (transaction) => {
-    setTransactions([...transactions, transaction]);
+    setTransactions(prev => [...prev, transaction]);
   };
 
   const deleteTransaction = (id) => {
-    setTransactions(transactions.filter(t => t.id !== id));
+    setTransactions(prev => prev.filter(t => t.id !== id));
   };
-
-  const today = new Date().toLocaleDateString('en-US', {
-    weekday: 'long', month: 'long', day: 'numeric', year: 'numeric',
-  });
 
   return (
     <div className="app">
-      <header className="masthead">
-        <div>
-          <div className="masthead-wordmark">
-            <span>The Ledger</span>
-            <span>·</span>
-            <span>Vol. MMXXVI</span>
-          </div>
-          <h1 className="masthead-title">
-            A private <em>almanac</em><br />of income &amp; expense.
-          </h1>
+      <header className="brand-bar">
+        <div className="brand">
+          <span className="brand-mark" aria-hidden="true" />
+          vault.fi
         </div>
-        <div className="masthead-meta">
-          <strong>Folio I</strong>
-          {today}
-        </div>
+        <span className="status">
+          <span className="status-dot" aria-hidden="true" />
+          live ledger
+        </span>
       </header>
 
       <Summary
@@ -66,38 +56,33 @@ function App() {
         balance={balance}
       />
 
-      <div className="section-label reveal reveal-2">
-        <span className="ord">i.</span>
-        <span>Allocation by Category</span>
-      </div>
-      <div className="card spending-chart reveal reveal-2">
+      <section className="section">
+        <div className="section-head">
+          <h2 className="section-title">Spend constellation</h2>
+          <span className="section-eyebrow">by category</span>
+        </div>
         <SpendingChart transactions={transactions} />
-      </div>
+      </section>
 
-      <div className="section-label reveal reveal-3">
-        <span className="ord">ii.</span>
-        <span>Record an Entry</span>
-      </div>
-      <div className="card add-transaction reveal reveal-3">
+      <section className="section">
+        <div className="section-head">
+          <h2 className="section-title">Log an entry</h2>
+          <span className="section-eyebrow">new transaction</span>
+        </div>
         <AddTransaction categories={categories} onAdd={addTransaction} />
-      </div>
+      </section>
 
-      <div className="section-label reveal reveal-4">
-        <span className="ord">iii.</span>
-        <span>The Ledger</span>
-      </div>
-      <div className="reveal reveal-4">
+      <section className="section">
+        <div className="section-head">
+          <h2 className="section-title">Ledger</h2>
+          <span className="section-eyebrow">{transactions.length} entries</span>
+        </div>
         <Transactions
           transactions={transactions}
           categories={categories}
           onDelete={deleteTransaction}
         />
-      </div>
-
-      <footer className="colophon">
-        <span>Set in <em>Fraunces</em> &amp; DM Sans</span>
-        <span>{transactions.length} entries · No. {String(transactions.length).padStart(4, '0')}</span>
-      </footer>
+      </section>
     </div>
   );
 }

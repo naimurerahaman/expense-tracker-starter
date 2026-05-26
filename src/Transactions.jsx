@@ -1,14 +1,9 @@
 import { useState } from 'react'
-import { formatCurrency, formatDate } from './format.js';
+import { formatMoney } from './utils/money.js'
 
-const CATEGORY_COLORS = {
-  food:          '#d4a574',
-  housing:       '#b08550',
-  utilities:     '#9cc49a',
-  transport:     '#7fb6c7',
-  entertainment: '#c79ad4',
-  salary:        '#e6d8b8',
-  other:         '#9a9489',
+const formatDate = (iso) => {
+  const [year, month, day] = iso.split('-').map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 };
 
 function Transactions({ transactions, categories, onDelete }) {
@@ -23,80 +18,59 @@ function Transactions({ transactions, categories, onDelete }) {
     filteredTransactions = filteredTransactions.filter(t => t.category === filterCategory);
   }
 
-  const ordered = [...filteredTransactions].sort((a, b) =>
-    (b.date || '').localeCompare(a.date || '') || b.id - a.id
-  );
-
   return (
-    <div className="transactions">
-      <div className="transactions-header">
-        <div className="filters">
-          <div className="field">
-            <label htmlFor="f-type">Type</label>
-            <select id="f-type" value={filterType} onChange={(e) => setFilterType(e.target.value)}>
-              <option value="all">All types</option>
-              <option value="income">Income</option>
-              <option value="expense">Expense</option>
-            </select>
-          </div>
-          <div className="field">
-            <label htmlFor="f-cat">Category</label>
-            <select id="f-cat" value={filterCategory} onChange={(e) => setFilterCategory(e.target.value)}>
-              <option value="all">All categories</option>
-              {categories.map(cat => (
-                <option key={cat} value={cat}>{cat}</option>
-              ))}
-            </select>
-          </div>
+    <>
+      <div className="filter-row">
+        <div className="field select">
+          <select value={filterType} onChange={(e) => setFilterType(e.target.value)}>
+            <option value="all">All types</option>
+            <option value="income">Income only</option>
+            <option value="expense">Expense only</option>
+          </select>
+        </div>
+        <div className="field select">
+          <select value={filterCategory} onChange={(e) => setFilterCategory(e.target.value)}>
+            <option value="all">All categories</option>
+            {categories.map(cat => (
+              <option key={cat} value={cat}>{cat}</option>
+            ))}
+          </select>
         </div>
       </div>
 
-      {ordered.length === 0 ? (
-        <p className="ledger-empty">No entries match this view.</p>
+      {filteredTransactions.length === 0 ? (
+        <div className="ledger">
+          <div className="ledger-empty">No entries match these filters.</div>
+        </div>
       ) : (
-        <table className="ledger">
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Description</th>
-              <th>Category</th>
-              <th className="num">Amount</th>
-              <th className="actions" aria-label="actions"></th>
-            </tr>
-          </thead>
-          <tbody>
-            {ordered.map(t => (
-              <tr key={t.id}>
-                <td className="col-date">{formatDate(t.date)}</td>
-                <td className="col-desc">{t.description}</td>
-                <td className="col-cat">
-                  <span
-                    className="cat-dot"
-                    style={{ background: CATEGORY_COLORS[t.category] || 'var(--gold)' }}
-                  />
-                  {t.category}
-                </td>
-                <td className={`col-amount ${t.type}`}>
-                  {t.type === "income" ? "+" : "−"}{formatCurrency(t.amount)}
-                </td>
-                <td>
-                  <button
-                    className="row-delete"
-                    onClick={() => {
-                      if (window.confirm(`Delete "${t.description}"?`)) {
-                        onDelete(t.id);
-                      }
-                    }}
-                  >
-                    Strike
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ul className="ledger">
+          {filteredTransactions.map(t => (
+            <li key={t.id} className="ledger-row">
+              <span className="row-date">{formatDate(t.date)}</span>
+              <span className="row-desc">
+                <span className={`row-marker ${t.type === 'income' ? 'in' : 'out'}`} aria-hidden="true" />
+                <span className="row-desc-text">{t.description}</span>
+              </span>
+              <span className="row-cat">{t.category}</span>
+              <span className={`row-amount ${t.type === 'income' ? 'in' : 'out'}`}>
+                {t.type === 'income' ? '+' : '−'}${formatMoney(t.amount)}
+              </span>
+              <button
+                className="row-delete"
+                aria-label={`Delete ${t.description}`}
+                onClick={() => {
+                  if (window.confirm(`Delete "${t.description}"?`)) {
+                    onDelete(t.id);
+                  }
+                }}
+              >
+                ×
+              </button>
+            </li>
+          ))}
+        </ul>
       )}
-    </div>
+    </>
   );
 }
 

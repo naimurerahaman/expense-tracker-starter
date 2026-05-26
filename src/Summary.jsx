@@ -1,35 +1,52 @@
-import { formatCurrency } from './format.js';
+import { formatMoney } from './utils/money.js'
 
 function Summary({ totalIncome, totalExpenses, balance }) {
-  const isNegative = balance < 0;
-  const [whole, cents] = formatCurrency(balance).replace('$', '').split('.');
+  const negative = balance < 0;
+  const savingsRate = totalIncome > 0 ? ((balance / totalIncome) * 100).toFixed(1) : null;
 
   return (
-    <section className="balance-hero reveal reveal-1">
-      <div>
-        <div className="balance-eyebrow">
-          {isNegative ? 'Deficit on hand' : 'Net balance on hand'}
-        </div>
-        <div className={`balance-figure${isNegative ? ' is-negative' : ''}`}>
-          <span className="currency">{isNegative ? '−$' : '$'}</span>
-          <span>{whole}</span>
-          <span className="cents">.{cents}</span>
+    <>
+      <div className="hero">
+        <p className="hero-label">Net balance</p>
+        <h1 className={`hero-amount ${negative ? 'negative' : ''}`}>
+          {negative && <span className="hero-sign">−</span>}
+          <span className="hero-currency">$</span>
+          {formatMoney(Math.abs(balance))}
+        </h1>
+        <div className="hero-meta">
+          {savingsRate !== null && (
+            <>
+              <span>
+                <strong>{savingsRate}%</strong> savings rate
+              </span>
+              <span className="hero-meta-sep">·</span>
+            </>
+          )}
+          <span>current period</span>
         </div>
       </div>
 
-      <div className="balance-flows">
-        <div className="flow-row in">
-          <span className="glyph">↑</span>
-          <span className="label">Income received</span>
-          <span className="amount">{formatCurrency(totalIncome)}</span>
+      <div className="flow-row">
+        <div className="flow-card inflow">
+          <div className="flow-card-head">
+            <span className="flow-icon" aria-hidden="true">↗</span>
+            <span className="flow-label">Inflow</span>
+          </div>
+          <p className="flow-amount">
+            <span className="flow-amount-sign">+</span>${formatMoney(Math.abs(totalIncome))}
+          </p>
         </div>
-        <div className="flow-row out">
-          <span className="glyph">↓</span>
-          <span className="label">Expenses paid</span>
-          <span className="amount">{formatCurrency(totalExpenses)}</span>
+        <div className="flow-card outflow">
+          <div className="flow-card-head">
+            <span className="flow-icon" aria-hidden="true">↘</span>
+            <span className="flow-label">Outflow</span>
+          </div>
+          <p className="flow-amount">
+            <span className="flow-amount-sign">−</span>${formatMoney(Math.abs(totalExpenses))}
+          </p>
         </div>
       </div>
-    </section>
+    </>
   );
 }
 
